@@ -1,0 +1,54 @@
+---
+import { categorias, crearSlug } from "../data/productos.js";
+const { categoriaActiva = "" } = Astro.props;
+---
+
+<aside class="sidebar">
+  <h3>Categorías</h3>
+  <ul>
+    <li>
+      <a href="/productos" class:list={[{ activa: categoriaActiva === "" }]}>
+        Todas
+      </a>
+    </li>
+    {categorias.map((cat) => (
+      <li>
+        <a
+          href={`/categoria/${crearSlug(cat)}`}
+          class:list={[{ activa: categoriaActiva === cat }]}
+        >
+          {cat}
+        </a>
+      </li>
+    ))}
+  </ul>
+</aside>
+
+<style>
+  .sidebar {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    margin: 0.5rem 0;
+  }
+  a {
+    color: var(--texto);
+    text-decoration: none;
+    display: block;
+    padding: 0.35rem 0.5rem;
+    border-radius: 4px;
+  }
+  a:hover,
+  a.activa {
+    background: var(--principal);
+    color: #ffffff;
+    font-weight: 600;
+  }
+</style>

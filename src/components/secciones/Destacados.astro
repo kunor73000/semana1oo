@@ -1,0 +1,12 @@
+---
+import { productos } from "../../data/productos.js";
+import ProductCard from "../ProductCard.astro";
+const destacados = productos.filter((p) => p.destacado);
+---
+
+<section class="seccion">
+  <h2>Productos Destacados</h2>
+  <div class="grilla">
+    {destacados.map((producto) => <ProductCard {...producto} />)}
+  </div>
+</section>

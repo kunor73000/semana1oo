@@ -1,0 +1,121 @@
+---
+// 404.astro · Página que aparece cuando la ruta NO existe
+// Astro la convierte en 404.html y Vercel la muestra sola.
+// Una buena 404 no deja al visitante perdido: le da caminos.
+import Layout from "../layouts/Layout.astro";
+import { categorias, crearSlug } from "../data/productos.js";
+---
+
+<Layout titulo="Página no encontrada">
+  <section class="no-encontrada seccion">
+    <p class="codigo">404</p>
+    <h1>Esta página se perdió en el camino</h1>
+    <p>Puede que el enlace esté mal escrito o que el producto ya no exista. Prueba con uno de estos caminos:</p>
+
+    <div class="caminos">
+      <a class="boton" href="/">Ir al inicio</a>
+      <a class="boton boton-claro" href="/productos">Ver el catálogo</a>
+    </div>
+
+    <h2>O explora una categoría</h2>
+    <ul class="categorias">
+      {
+        categorias.map((cat) => (
+          <li>
+            <a href={`/categoria/${crearSlug(cat)}`}>{cat}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .no-encontrada {
+    text-align: center;
+    max-width: 680px;
+    margin: 2rem auto;
+    padding: 2.5rem 1.5rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+  }
+
+  .codigo {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--principal);
+    margin: 0;
+    line-height: 1;
+  }
+
+  h1 {
+    margin: 0.75rem 0;
+    font-size: 1.85rem;
+  }
+
+  p {
+    color: var(--suave);
+    line-height: 1.6;
+  }
+
+  .caminos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1.75rem 0 2.25rem;
+  }
+
+  .boton {
+    display: inline-block;
+    padding: 0.75rem 1.4rem;
+    background-color: var(--principal);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .boton:hover {
+    opacity: 0.9;
+  }
+
+  .boton-claro {
+    background-color: #eef2f6;
+    color: var(--principal);
+    border: 1px solid #cbd5e1;
+  }
+
+  h2 {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+  }
+
+  .categorias {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .categorias a {
+    display: inline-block;
+    padding: 0.45rem 0.95rem;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    color: var(--principal);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .categorias a:hover {
+    background: var(--principal);
+    color: #ffffff;
+  }
+</style>

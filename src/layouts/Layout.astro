@@ -1,0 +1,87 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+const { titulo = "Tienda Austro", descripcion = "Artesanías auténticas del Austro ecuatoriano" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={descripcion} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{titulo}</title>
+  </head>
+  <body>
+    <div class="layout-principal">
+      <Header />
+      <main class="contenido-principal">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --oscuro: #1a252f;
+    --color-primario: #2c3e50;
+    --principal: #2c3e50;
+    --texto: #1e293b;
+    --suave: #64748b;
+    --tarjeta: #ffffff;
+    --paja: #f3ead8;
+    --radio: 10px;
+  }
+  html {
+    scroll-behavior: smooth;
+    font-family: system-ui, sans-serif;
+    color: var(--texto);
+  }
+  body {
+    margin: 0;
+  }
+  .layout-principal {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "encabezado"
+      "contenido"
+      "pie";
+  }
+  .contenido-principal {
+    grid-area: contenido;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+    box-sizing: border-box;
+  }
+  .grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+  .seccion {
+    margin: 2.5rem 0;
+  }
+  .boton {
+    display: inline-block;
+    padding: 0.7rem 1.35rem;
+    background-color: var(--principal);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .boton:hover {
+    opacity: 0.92;
+  }
+</style>

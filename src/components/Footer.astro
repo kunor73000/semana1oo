@@ -1,0 +1,106 @@
+---
+import { menuPrincipal } from "../data/navegacion.js";
+import { categorias, crearSlug } from "../data/productos.js";
+---
+
+<footer class="pie-sitio">
+  <div class="contenedor-footer">
+    <div class="columna-footer">
+      <h3>Tienda</h3>
+      <ul>
+        {
+          menuPrincipal.map((item) => (
+            <li>
+              <a href={item.href}>{item.texto}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="columna-footer">
+      <h3>Categorías</h3>
+      <ul>
+        {
+          categorias.map((cat) => (
+            <li>
+              <a href={`/categoria/${crearSlug(cat)}`}>{cat}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="columna-footer">
+      <h3>Tienda Austro</h3>
+      <p>Artesanías auténticas elaboradas por talleres del sur del Ecuador.</p>
+      <p>Cuenca, Azuay · Ecuador</p>
+      <p>Horario: Lunes a sábado, 09:00 – 18:00</p>
+    </div>
+  </div>
+
+  <div class="copyright">
+    <p>&copy; {new Date().getFullYear()} Tienda Austro · Todos los derechos reservados</p>
+  </div>
+</footer>
+
+<style>
+  .pie-sitio {
+    grid-area: pie;
+    background-color: var(--oscuro);
+    color: #ecf0f1;
+    padding: 2.5rem 1rem 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .contenedor-footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+  }
+
+  .columna-footer h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.05rem;
+    color: #ffffff;
+  }
+
+  .columna-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .columna-footer li {
+    margin-bottom: 0.45rem;
+  }
+
+  .columna-footer a {
+    color: #cbd5e1;
+    text-decoration: none;
+  }
+
+  .columna-footer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  .columna-footer p {
+    margin: 0 0 0.5rem;
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .copyright {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+    font-size: 0.85rem;
+    color: #94a3b8;
+  }
+</style>

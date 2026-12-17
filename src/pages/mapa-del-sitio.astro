@@ -1,0 +1,126 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
+import { menuPrincipal } from "../data/navegacion.js";
+import { productos, categorias, crearSlug } from "../data/productos.js";
+
+const otrasPaginas = menuPrincipal.filter(
+  (item) => item.href !== "/" && item.href !== "/productos"
+);
+---
+
+<Layout titulo="Mapa del sitio | Tienda Austro">
+  <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Mapa del sitio" }]} />
+
+  <h1>Mapa del sitio</h1>
+  <p class="intro-mapa">
+    Estructura completa de páginas, categorías y productos disponibles en Tienda Austro.
+  </p>
+
+  <div class="tarjeta-mapa">
+    <ul class="arbol-sitio">
+      <li>
+        <a href="/" class="nivel-raiz">Inicio</a>
+        <ul>
+          <li>
+            <a href="/productos" class="nivel-seccion">Productos</a>
+            <ul>
+              {
+                categorias.map((cat) => {
+                  const productosCategoria = productos.filter((p) => p.categoria === cat);
+                  return (
+                    <li>
+                      <a href={`/categoria/${crearSlug(cat)}`} class="nivel-categoria">
+                        {cat}
+                      </a>
+                      <ul>
+                        {productosCategoria.map((prod) => (
+                          <li>
+                            <a href={`/producto/${prod.id}`} class="nivel-producto">
+                              {prod.nombre}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  );
+                })
+              }
+            </ul>
+          </li>
+
+          {
+            otrasPaginas.map((item) => (
+              <li>
+                <a href={item.href} class="nivel-seccion">
+                  {item.texto}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </li>
+    </ul>
+  </div>
+</Layout>
+
+<style>
+  .intro-mapa {
+    color: var(--suave);
+    margin-bottom: 1.5rem;
+  }
+
+  .tarjeta-mapa {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.75rem;
+  }
+
+  .arbol-sitio,
+  .arbol-sitio ul {
+    list-style: none;
+    padding-left: 1.5rem;
+    margin: 0.4rem 0;
+  }
+
+  .arbol-sitio {
+    padding-left: 0;
+  }
+
+  .arbol-sitio ul {
+    border-left: 2px solid #cbd5e1;
+  }
+
+  .arbol-sitio li {
+    margin: 0.45rem 0;
+    position: relative;
+  }
+
+  .arbol-sitio a {
+    color: var(--principal);
+    text-decoration: none;
+  }
+
+  .arbol-sitio a:hover {
+    text-decoration: underline;
+  }
+
+  .nivel-raiz {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .nivel-seccion {
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .nivel-categoria {
+    font-weight: 600;
+  }
+
+  .nivel-producto {
+    color: var(--texto) !important;
+  }
+</style>
